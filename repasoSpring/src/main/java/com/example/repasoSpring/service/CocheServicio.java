@@ -1,5 +1,6 @@
 package com.example.repasoSpring.service;
 
+import com.example.repasoSpring.dto.CocheNumRevisionesDTO;
 import com.example.repasoSpring.modelo.Coche;
 import com.example.repasoSpring.repositorio.CocheRepositorio;
 import org.springframework.stereotype.Service;
@@ -18,4 +19,11 @@ public class CocheServicio {
 
         return cocheRepositorio.menosRevisiones();
     }
+
+    public List<CocheNumRevisionesDTO> numRevisiones(){
+
+        return cocheRepositorio.numRevisiones();
+    }
+
+
 }

@@ -1,5 +1,6 @@
 package com.example.repasoSpring;
 
+import com.example.repasoSpring.dto.CocheNumRevisionesDTO;
 import com.example.repasoSpring.repositorio.ClienteRepositorio;
 import com.example.repasoSpring.repositorio.CocheRepositorio;
 import com.example.repasoSpring.repositorio.RevisionRepositorio;
@@ -44,6 +45,16 @@ public class RepasoSpringApplication implements CommandLineRunner {
         // Ej4
         System.out.println(cocheServicio.cocheMenosRevisiones());
 
+        //Ej5
+        //cocheServicio.numRevisiones().forEach(cocheDTO -> System.out.println("Revisiones : " +cocheDTO.getNumRevisiones() + " Matricula : "+ cocheDTO.getMatricula()));
+        for (CocheNumRevisionesDTO cocheDTO : cocheServicio.numRevisiones()){
+            System.out.println("Revisiones : " +cocheDTO.getNumRevisiones() + " ------ Matricula : "+ cocheDTO.getMatricula());
+        }
+
+        //Ej6
+        System.out.println(clienteServicio.cocheDueno("9074-ERP"));
+        //Ej7
+        System.out.println(clienteServicio.cocheRevisionDueno("1gt4ufR"));
 
     }
 }
